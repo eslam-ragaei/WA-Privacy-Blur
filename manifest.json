@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "WA Privacy Blur",
+  "version": "1.0.0",
+  "description": "Cross-browser privacy extension for WhatsApp Web that blurs conversations with configurable hover-to-reveal timing.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "css": ["src/content/styles/blur.css"],
+      "js": [
+        "src/shared/browser-adapter.js",
+        "src/shared/contracts.js",
+        "src/content/dom-observer.js",
+        "src/content/blur-engine.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "WA Privacy Blur"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "wa-privacy-blur@opensource.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

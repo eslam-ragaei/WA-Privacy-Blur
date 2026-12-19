@@ -1,0 +1,75 @@
+/* ==========================================================================
+   WA Privacy Blur - Scoped WhatsApp Web Styles
+   ========================================================================== */
+
+:root {
+  --wa-blur-radius: 8px;
+  --wa-blur-hover-delay: 150ms;
+  --wa-blur-transition-duration: 180ms;
+}
+
+/* --------------------------------------------------------------------------
+   1. Active Chat Screen (One unified blur area)
+   -------------------------------------------------------------------------- */
+html[data-wa-blur-chat-screen="true"] #main {
+  filter: blur(var(--wa-blur-radius));
+  transition: filter var(--wa-blur-transition-duration) ease var(--wa-blur-hover-delay);
+}
+
+html[data-wa-blur-chat-screen="true"] #main:hover {
+  filter: blur(0px);
+  transition-delay: var(--wa-blur-hover-delay);
+}
+
+/* --------------------------------------------------------------------------
+   2. Sidebar & Drawers (Chats, Calls, Channels, Communities) - Combined Mode
+   -------------------------------------------------------------------------- */
+html[data-wa-blur-chat-list="true"][data-wa-blur-list-mode="combined"] #app [role="listitem"]:not(#main *),
+html[data-wa-blur-chat-list="true"][data-wa-blur-list-mode="combined"] #app [data-testid="cell-frame-container"]:not(#main *) {
+  filter: blur(var(--wa-blur-radius));
+  transition: filter var(--wa-blur-transition-duration) ease var(--wa-blur-hover-delay);
+}
+
+html[data-wa-blur-chat-list="true"][data-wa-blur-list-mode="combined"] #app [role="listitem"]:not(#main *):hover,
+html[data-wa-blur-chat-list="true"][data-wa-blur-list-mode="combined"] #app [data-testid="cell-frame-container"]:not(#main *):hover {
+  filter: blur(0px);
+  transition-delay: var(--wa-blur-hover-delay);
+}
+
+/* --------------------------------------------------------------------------
+   3. Sidebar Chat List - Separate Mode
+      Username + Picture blur independently from the message preview below
+   -------------------------------------------------------------------------- */
+html[data-wa-blur-chat-list="true"][data-wa-blur-list-mode="separate"] .wa-blur-identity,
+html[data-wa-blur-chat-list="true"][data-wa-blur-list-mode="separate"] .wa-blur-message {
+  filter: blur(var(--wa-blur-radius));
+  transition: filter var(--wa-blur-transition-duration) ease var(--wa-blur-hover-delay);
+}
+
+html[data-wa-blur-chat-list="true"][data-wa-blur-list-mode="separate"] .wa-blur-identity:hover,
+html[data-wa-blur-chat-list="true"][data-wa-blur-list-mode="separate"] .wa-blur-message:hover {
+  filter: blur(0px);
+  transition-delay: var(--wa-blur-hover-delay);
+}
+
+/* --------------------------------------------------------------------------
+   4. Per-WhatsApp-Tab Overrides (Chats, Calls, Channels, Communities/Groups)
+   -------------------------------------------------------------------------- */
+html[data-wa-active-section="chats"][data-wa-blur-section-chats="false"] #app [role="listitem"]:not(#main *),
+html[data-wa-active-section="chats"][data-wa-blur-section-chats="false"] #app [data-testid="cell-frame-container"]:not(#main *),
+html[data-wa-active-section="chats"][data-wa-blur-section-chats="false"] .wa-blur-identity,
+html[data-wa-active-section="chats"][data-wa-blur-section-chats="false"] .wa-blur-message,
+html[data-wa-active-section="calls"][data-wa-blur-section-calls="false"] #app [role="listitem"]:not(#main *),
+html[data-wa-active-section="calls"][data-wa-blur-section-calls="false"] #app [data-testid="cell-frame-container"]:not(#main *),
+html[data-wa-active-section="calls"][data-wa-blur-section-calls="false"] .wa-blur-identity,
+html[data-wa-active-section="calls"][data-wa-blur-section-calls="false"] .wa-blur-message,
+html[data-wa-active-section="channels"][data-wa-blur-section-channels="false"] #app [role="listitem"]:not(#main *),
+html[data-wa-active-section="channels"][data-wa-blur-section-channels="false"] #app [data-testid="cell-frame-container"]:not(#main *),
+html[data-wa-active-section="channels"][data-wa-blur-section-channels="false"] .wa-blur-identity,
+html[data-wa-active-section="channels"][data-wa-blur-section-channels="false"] .wa-blur-message,
+html[data-wa-active-section="communities"][data-wa-blur-section-communities="false"] #app [role="listitem"]:not(#main *),
+html[data-wa-active-section="communities"][data-wa-blur-section-communities="false"] #app [data-testid="cell-frame-container"]:not(#main *),
+html[data-wa-active-section="communities"][data-wa-blur-section-communities="false"] .wa-blur-identity,
+html[data-wa-active-section="communities"][data-wa-blur-section-communities="false"] .wa-blur-message {
+  filter: none !important;
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WA Privacy Blur</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <h1>WA Privacy Blur</h1>
+      <label class="switch" title="Enable or disable all blur">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="group" id="tabGroup" hidden>
+      <label class="row">
+        <span>Blur this WhatsApp tab</span>
+        <input type="checkbox" id="tabEnabled" />
+      </label>
+    </section>
+
+    <section class="group">
+      <label class="row">
+        <span>Blur active chat screen</span>
+        <input type="checkbox" id="blurChatScreen" />
+      </label>
+
+      <label class="row">
+        <span>Blur chat list</span>
+        <input type="checkbox" id="blurChatList" />
+      </label>
+
+      <label class="row">
+        <span>Separate username/photo &amp; message</span>
+        <input type="checkbox" id="separateMode" />
+      </label>
+    </section>
+
+    <section class="group">
+      <div class="group-title">WhatsApp Tabs</div>
+      <label class="row">
+        <span>Chats</span>
+        <input type="checkbox" id="secChats" />
+      </label>
+      <label class="row">
+        <span>Calls</span>
+        <input type="checkbox" id="secCalls" />
+      </label>
+      <label class="row">
+        <span>Channels</span>
+        <input type="checkbox" id="secChannels" />
+      </label>
+      <label class="row">
+        <span>Groups / Communities</span>
+        <input type="checkbox" id="secCommunities" />
+      </label>
+    </section>
+
+    <section class="group">
+      <label class="range-row" for="hoverRevealDelayMs">
+        <div class="range-header">
+          <span>Hover reveal delay</span>
+          <strong id="hoverDelayValue">150 ms</strong>
+        </div>
+        <input type="range" id="hoverRevealDelayMs" min="0" max="3000" step="50" />
+      </label>
+
+      <label class="range-row" for="blurRadiusPx">
+        <div class="range-header">
+          <span>Blur intensity</span>
+          <strong id="blurRadiusValue">8 px</strong>
+        </div>
+        <input type="range" id="blurRadiusPx" min="2" max="24" step="1" />
+      </label>
+    </section>
+
+    <footer class="footer">
+      <span id="statusText">Ready</span>
+    </footer>
+  </main>
+
+  <script src="../shared/browser-adapter.js"></script>
+  <script src="../shared/contracts.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
